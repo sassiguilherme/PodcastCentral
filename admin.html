@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podcast App - Administração</title>
+    <link rel="stylesheet" href="./styles.css"> 
+    <style>
+        .container { max-width: 700px; margin: 50px auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        .tab-content { padding: 20px 0; border-top: 1px solid #eee; }
+        .hidden { display: none; }
+        .input-group, .form-group { margin-bottom: 20px; }
+        .input-group input, .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-auth, .submit-btn { background-color: #0077b6; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 10px; }
+        .btn-auth:hover, .submit-btn:hover { background-color: #005f93; }
+
+        /* Estilos do Modal de Edição */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 10; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.4); 
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; 
+            max-width: 600px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .update-btn {
+            background-color: #ff9f1c; 
+        }
+
+        .update-btn:hover {
+            background-color: #ffbf69;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>⚙️ Painel de Administração</h1>
+    <a href="index.html"><button id="home-btn">Ver Episódios</button></a>
+</header>
+
+<main class="container">
+    <p>Status: <span id="current-user-status">DESCONECTADO</span></p>
+    <div id="user-details" class="hidden">
+        <p>Logado: <span id="current-username"></span> (ID: <span id="current-user-id"></span>)</p>
+        <button id="logout-btn" class="btn-auth update-btn" style="background-color: #e74c3c;">Sair (Logout)</button>
+    </div>
+    
+    <div id="auth-tab" class="tab-content">
+        <h2>1. Cadastro de Novo Usuário / Login</h2>
+        <form id="auth-form">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Nome de Usuário" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Senha" required>
+            </div>
+            <button type="submit" class="btn-auth">Cadastrar Novo Usuário / Fazer Login</button>
+        </form>
+        <p id="message"></p>
+    </div>
+
+    <div id="episode-tab" class="tab-content hidden">
+        <h2>2. Cadastrar Novo Episódio</h2>
+        <form id="episode-form">
+            <div class="form-group"><input type="text" id="title" placeholder="Título do Episódio" required></div>
+            <div class="form-group"><textarea id="description" rows="4" placeholder="Descrição"></textarea></div>
+            <div class="form-group"><input type="url" id="audio_url" placeholder="Link do Áudio (URL: https://...mp3)" required></div>
+            
+            <button type="submit" class="submit-btn">Salvar Episódio</button>
+            <p id="episode-message"></p>
+        </form>
+    </div>
+    
+</main>
+
+<div id="edit-episode-modal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Editar Episódio <span id="editing-episode-id"></span></h2>
+        <form id="edit-episode-form">
+            <input type="hidden" id="edit-id">
+            <div class="form-group"><input type="text" id="edit-title" placeholder="Título do Episódio" required></div>
+            <div class="form-group"><textarea id="edit-description" rows="4" placeholder="Descrição"></textarea></div>
+            <div class="form-group"><input type="url" id="edit-audio_url" placeholder="Link do Áudio (URL: https://...mp3)" required></div>
+            
+            <button type="submit" class="submit-btn update-btn">Atualizar Episódio</button>
+            <p id="edit-message"></p>
+        </form>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

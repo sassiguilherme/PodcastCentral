@@ -1,0 +1,70 @@
+/* styles.css (Adicione estes estilos ao que já tínhamos) */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #0077b6; /* Azul Escuro */
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+}
+
+#admin-btn {
+    background-color: #ff9f1c; /* Laranja de Destaque */
+    color: #333;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#admin-btn:hover {
+    background-color: #ffbf69;
+}
+
+main {
+    padding: 20px 40px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+#episodes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.episode-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    width: calc(33% - 20px); /* 3 cards por linha */
+    min-width: 300px;
+    box-sizing: border-box;
+    transition: transform 0.2s;
+}
+
+.episode-card:hover {
+    transform: translateY(-5px);
+}
+
+.episode-card h3 {
+    color: #0077b6;
+    margin-top: 0;
+}

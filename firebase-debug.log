@@ -1,0 +1,46 @@
+[debug] [2025-12-01T17:57:30.339Z] ----------------------------------------------------------------------
+[debug] [2025-12-01T17:57:30.374Z] Command:       D:\Node\node.exe C:\Users\guilh\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting
+[debug] [2025-12-01T17:57:30.374Z] CLI Version:   14.26.0
+[debug] [2025-12-01T17:57:30.374Z] Platform:      win32
+[debug] [2025-12-01T17:57:30.374Z] Node Version:  v22.12.0
+[debug] [2025-12-01T17:57:30.375Z] Time:          Mon Dec 01 2025 13:57:30 GMT-0400 (Horário Padrão do Amazonas)
+[debug] [2025-12-01T17:57:30.375Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-01T17:57:30.658Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-01T17:57:30.658Z] > authorizing via signed-in user (guilherme.sassi@ufms.br)
+[debug] [2025-12-01T17:57:30.658Z] [iam] checking project playlists-de-podcasts for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2025-12-01T17:57:30.660Z] Checked if tokens are valid: true, expires at: 1764614986237
+[debug] [2025-12-01T17:57:30.660Z] Checked if tokens are valid: true, expires at: 1764614986237
+[debug] [2025-12-01T17:57:30.661Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/playlists-de-podcasts:testIamPermissions [none]
+[debug] [2025-12-01T17:57:30.661Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/playlists-de-podcasts:testIamPermissions x-goog-quota-user=projects/playlists-de-podcasts
+[debug] [2025-12-01T17:57:30.661Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/playlists-de-podcasts:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-12-01T17:57:31.733Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/playlists-de-podcasts:testIamPermissions 200
+[debug] [2025-12-01T17:57:31.733Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/playlists-de-podcasts:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-12-01T17:57:31.733Z] Checked if tokens are valid: true, expires at: 1764614986237
+[debug] [2025-12-01T17:57:31.734Z] Checked if tokens are valid: true, expires at: 1764614986237
+[debug] [2025-12-01T17:57:31.734Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/playlists-de-podcasts [none]
+[debug] [2025-12-01T17:57:32.187Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/playlists-de-podcasts 200
+[debug] [2025-12-01T17:57:32.187Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/playlists-de-podcasts {"projectId":"playlists-de-podcasts","projectNumber":"967741210608","displayName":"Playlists de Podcasts","name":"projects/playlists-de-podcasts","resources":{"hostingSite":"playlists-de-podcasts"},"state":"ACTIVE","etag":"1_e06f49df-2879-4ab6-b7ee-0ca4a0de1d78"}
+[info] 
+[info] === Deploying to 'playlists-de-podcasts'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2025-12-01T17:57:32.194Z] Checked if tokens are valid: true, expires at: 1764614986237
+[debug] [2025-12-01T17:57:32.194Z] Checked if tokens are valid: true, expires at: 1764614986237
+[debug] [2025-12-01T17:57:32.194Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/playlists-de-podcasts/versions [none]
+[debug] [2025-12-01T17:57:32.194Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/playlists-de-podcasts/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2025-12-01T17:57:33.420Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/playlists-de-podcasts/versions 200
+[debug] [2025-12-01T17:57:33.420Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/playlists-de-podcasts/versions {"name":"projects/967741210608/sites/playlists-de-podcasts/versions/f6889583d1728e8a","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[playlists-de-podcasts]: beginning deploy... 
+[info] i  hosting[playlists-de-podcasts]: found 255776 files in . 
+[debug] [2025-12-01T17:58:43.916Z] [hosting] uploading with 200 concurrency
+[debug] [2025-12-01T17:58:43.917Z] [hosting] hash cache [] not populated
+[debug] [2025-12-01T17:58:44.041Z] Error: EBUSY: resource busy or locked, open 'C:\Users\guilh\ntuser.dat.LOG1'
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-12-01T17:58:44.042Z] Error: EBUSY: resource busy or locked, open 'C:\Users\guilh\NTUSER.DAT'
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-12-01T17:58:44.043Z] Error: EBUSY: resource busy or locked, open 'C:\Users\guilh\ntuser.dat.LOG2'
+[error] 
+[error] Error: An unexpected error has occurred.
